@@ -16,13 +16,14 @@
       const pg = page.analyzePage(document, url, fz);
       res = await send({ type: "analyze", url, findings: pg.findings, pageScore: pg.score });
     }
-    if (res.level !== "safe") banner(res.level === "dangerous" ? "#b71c1c" : "#e65100", "Phishield-TR", res.text);
+    const phishShown = res.level !== "safe";
+    if (phishShown) banner(res.level === "dangerous" ? "#b71c1c" : "#e65100", "Phishield-TR", res.text, 0);
 
     const sh = shield.scanDocument(document, shield.compile(cfg));
     await send({ type: "shield", count: sh.findings.length });
     if (sh.findings.length) {
       banner("#4a148c", "Ajan Kalkanı", `Bu sayfada yapay zekâ ajanlarına yönelik gizli talimat olabilir (${sh.findings.length} bulgu). ` +
-        "Bir yapay zekâ ajanı kullanıyorsanız bu sayfayı işlemesine izin vermeyin.", 1);
+        "Bir yapay zekâ ajanı kullanıyorsanız bu sayfayı işlemesine izin vermeyin.", phishShown ? 1 : 0);
     }
   } catch (e) { /* never break the page */ console.debug("Phishield:", e); }
 
