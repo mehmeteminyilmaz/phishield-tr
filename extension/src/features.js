@@ -51,6 +51,8 @@ export function parse(url) {
   return { scheme: scheme.toLowerCase(), host: host.toLowerCase(), port: portNum, portBad, path: path || "", query: query || "" };
 }
 
+const RESTRICTED_TR = [".gov.tr", ".edu.tr", ".bel.tr", ".k12.tr", ".pol.tr", ".tsk.tr", ".av.tr", ".dr.tr"];
+
 function hasBrand(text, b) {
   if (b.length <= 3) return new RegExp(`(^|[^a-z0-9])${b}($|[^a-z0-9])`).test(text);
   return text.includes(b);
@@ -69,7 +71,7 @@ export class Featurizer {
 
   registrable(host) {
     const p = host.toLowerCase().replace(/^\.+|\.+$/g, "").split(".");
-    const sld2 = new Set(["com", "gov", "org", "net", "edu", "gen", "web", "k12", "bel"]);
+    const sld2 = new Set(["com", "gov", "org", "net", "edu", "gen", "web", "k12", "bel", "pol", "tsk", "av", "dr"]);
     if (p.length >= 3 && sld2.has(p[p.length - 2]) && p[p.length - 1] === "tr") return p.slice(-3).join(".");
     if (p.length >= 3 && (p[p.length - 2] === "co" || p[p.length - 2] === "com") && p[p.length - 1].length === 2) return p.slice(-3).join(".");
     return p.length >= 2 ? p.slice(-2).join(".") : host;
@@ -83,29 +85,31 @@ export class Featurizer {
     const tld = labels[labels.length - 1] || "";
     const regLen = reg.split(".").length;
     const sub = labels.length > regLen ? labels.slice(0, labels.length - regLen).join(".") : "";
-    const path = u.path + (u.query ? "?" + u.query : "");
-    const chars = [...url];
+    const path = u.path;
+    const baseUrl = `${u.scheme}://${host}${path}`;
+    const baseChars = [...baseUrl];
     const digits = (s) => [...s].filter((c) => c >= "0" && c <= "9").length;
     const f = {};
-    f.len_url = chars.length;
+    f.len_url = baseChars.length;
     f.len_host = [...host].length;
     f.len_path = [...path].length;
     f.n_dots = (host.match(/\./g) || []).length;
     f.n_subdomains = sub ? sub.split(".").length : 0;
     f.n_hyphens_host = (host.match(/-/g) || []).length;
     f.n_digits_host = digits(host);
-    f.digit_ratio_url = digits(url) / Math.max(chars.length, 1);
+    f.digit_ratio_url = digits(baseUrl) / Math.max(baseChars.length, 1);
     f.has_ip = /^\d{1,3}(\.\d{1,3}){3}$/.test(host) ? 1 : 0;
     f.has_at = url.includes("@") ? 1 : 0;
     f.is_https = u.scheme === "https" ? 1 : 0;
     f.has_port = !u.portBad && u.port !== null && u.port !== 80 && u.port !== 443 ? 1 : 0;
-    f.n_params = (u.query.match(/&/g) || []).length + (u.query ? 1 : 0);
+    f.n_params = Math.min((u.query.match(/&/g) || []).length + (u.query ? 1 : 0), 10);
     f.entropy_host = entropy(reg.split(".")[0]);
     f.entropy_path = entropy(path);
     f.susp_tld = this.tlds.has(tld) ? 1 : 0;
     f.is_tr_tld = tld === "tr" ? 1 : 0;
+    f.is_restricted_tr = RESTRICTED_TR.some((s) => host.endsWith(s)) ? 1 : 0;
     f.has_punycode = host.includes("xn--") ? 1 : 0;
-    f.non_ascii = chars.some((c) => c.codePointAt(0) > 127) ? 1 : 0;
+    f.non_ascii = baseChars.some((c) => c.codePointAt(0) > 127) ? 1 : 0;
     f.double_slash_path = u.path.includes("//") ? 1 : 0;
     f.has_shortener = this.shorteners.has(reg) ? 1 : 0;
 

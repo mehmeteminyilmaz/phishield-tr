@@ -28,11 +28,26 @@ BRANDS = {
     "thy": ["turkishairlines.com"],
     "papara": ["papara.com"],
     "enpara": ["enpara.com"],
-    "binance": ["binance.com"],
+    "binance": ["binance.com", "trbinance.com"],
     "paypal": ["paypal.com"],
-    "microsoft": ["microsoft.com", "live.com"],
-    "google": ["google.com"],
+    "microsoft": ["microsoft.com", "live.com", "office.com"],
+    "google": ["google.com", "google.com.tr"],
+    "youtube": ["youtube.com", "youtu.be"],
+    "github": ["github.com"],
+    "amazon": ["amazon.com", "amazon.com.tr"],
+    "apple": ["apple.com", "icloud.com"],
+    "linkedin": ["linkedin.com"],
+    "instagram": ["instagram.com"],
+    "facebook": ["facebook.com"],
+    "chatgpt": ["chatgpt.com", "openai.com"],
+    "claude": ["claude.ai", "anthropic.com"],
+    "huggingface": ["huggingface.co"],
+    "kaggle": ["kaggle.com"],
+    "wikipedia": ["wikipedia.org"],
 }
+
+# Official Turkish registries requiring legal/governmental verification
+RESTRICTED_TR_SUFFIXES = (".gov.tr", ".edu.tr", ".bel.tr", ".k12.tr", ".pol.tr", ".tsk.tr", ".av.tr", ".dr.tr")
 
 # Turkish phishing lures (ASCII-folded; matching is done after fold())
 TRAP_WORDS = [
@@ -63,7 +78,7 @@ def deleet(s: str) -> str:
 def registrable(host: str) -> str:
     """Cheap eTLD+1 (handles .com.tr / .gov.tr / .org.tr style)."""
     p = host.lower().strip(".").split(".")
-    if len(p) >= 3 and p[-2] in {"com", "gov", "org", "net", "edu", "gen", "web", "k12", "bel"} and p[-1] == "tr":
+    if len(p) >= 3 and p[-2] in {"com", "gov", "org", "net", "edu", "gen", "web", "k12", "bel", "pol", "tsk", "av", "dr"} and p[-1] == "tr":
         return ".".join(p[-3:])
     if len(p) >= 3 and p[-2] in {"co", "com"} and len(p[-1]) == 2:
         return ".".join(p[-3:])

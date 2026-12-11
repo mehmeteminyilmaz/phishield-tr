@@ -1,21 +1,21 @@
 {
  "priority": {
-  "tr_brand_mismatch": 6e-05,
-  "tr_fake_gov": 0.42053,
-  "tr_leet_brand": 0.76402,
-  "tr_trap_words": 1.47145,
+  "tr_brand_mismatch": 0.00011,
+  "tr_fake_gov": 0.01148,
+  "tr_leet_brand": 0.22407,
+  "tr_trap_words": 0.73236,
   "tr_trap_in_host": 0.0,
-  "tr_brand_in_path_only": 2.34414,
-  "tr_tr_in_foreign_tld": 0.0,
-  "susp_tld": 0.0,
+  "tr_brand_in_path_only": 2.41224,
+  "tr_tr_in_foreign_tld": 0.25585,
+  "susp_tld": 0.03037,
   "has_ip": 0.0,
-  "n_subdomains": 0.47077,
-  "n_hyphens_host": 0.36666,
-  "is_https": 4.74858,
+  "n_subdomains": 0.92969,
+  "n_hyphens_host": 0.58312,
+  "is_https": 4.7412,
   "has_punycode": 0.0,
-  "has_at": 0.0884,
+  "has_at": 0.53389,
   "entropy_host": 0.0,
-  "len_url": 1.62633
+  "len_url": 0.03706
  },
  "features": [
   "len_url",
@@ -35,6 +35,7 @@
   "entropy_path",
   "susp_tld",
   "is_tr_tld",
+  "is_restricted_tr",
   "has_punycode",
   "non_ascii",
   "double_slash_path",
@@ -51,10 +52,10 @@
   "tr_fake_gov",
   "tr_tr_in_foreign_tld"
  ],
- "threshold": 0.7400000000000001,
+ "threshold": 0.7200000000000001,
  "band": [
-  0.296,
-  0.7400000000000001
+  0.288,
+  0.7200000000000001
  ],
  "brands": {
   "turkiye": [
@@ -137,17 +138,61 @@
    "enpara.com"
   ],
   "binance": [
-   "binance.com"
+   "binance.com",
+   "trbinance.com"
   ],
   "paypal": [
    "paypal.com"
   ],
   "microsoft": [
    "microsoft.com",
-   "live.com"
+   "live.com",
+   "office.com"
   ],
   "google": [
-   "google.com"
+   "google.com",
+   "google.com.tr"
+  ],
+  "youtube": [
+   "youtube.com",
+   "youtu.be"
+  ],
+  "github": [
+   "github.com"
+  ],
+  "amazon": [
+   "amazon.com",
+   "amazon.com.tr"
+  ],
+  "apple": [
+   "apple.com",
+   "icloud.com"
+  ],
+  "linkedin": [
+   "linkedin.com"
+  ],
+  "instagram": [
+   "instagram.com"
+  ],
+  "facebook": [
+   "facebook.com"
+  ],
+  "chatgpt": [
+   "chatgpt.com",
+   "openai.com"
+  ],
+  "claude": [
+   "claude.ai",
+   "anthropic.com"
+  ],
+  "huggingface": [
+   "huggingface.co"
+  ],
+  "kaggle": [
+   "kaggle.com"
+  ],
+  "wikipedia": [
+   "wikipedia.org"
   ]
  },
  "trap_words": [
@@ -216,34 +261,16 @@
    "text": "Marka adı yalnızca adresin yol kısmında geçiyor; sitenin gerçek alan adı bu marka değil."
   },
   {
-   "feature": "len_url",
-   "op": ">=",
-   "value": 120,
-   "text": "Adres alışılmadık derecede uzun."
-  },
-  {
-   "feature": "tr_trap_words",
-   "op": ">=",
-   "value": 2,
-   "text": "Adreste 'doğrula', 'askıya', 'borç', 'kargo' gibi aldatmaya yönelik Türkçe kelimeler var."
-  },
-  {
-   "feature": "tr_leet_brand",
-   "op": ">",
-   "value": 0,
-   "text": "Marka adı rakam veya benzer karakterlerle gizlenmiş (ör. 0 yerine o, 1 yerine i)."
-  },
-  {
    "feature": "n_subdomains",
    "op": ">=",
    "value": 3,
    "text": "Çok sayıda alt alan adı kullanılmış; gerçek adresi gizlemek için sık başvurulan bir yöntemdir."
   },
   {
-   "feature": "tr_fake_gov",
-   "op": ">",
-   "value": 0,
-   "text": "Adres resmî kurum gibi görünüyor ancak gerçek bir .gov.tr alan adı değil."
+   "feature": "tr_trap_words",
+   "op": ">=",
+   "value": 2,
+   "text": "Adreste 'doğrula', 'askıya', 'borç', 'kargo' gibi aldatmaya yönelik Türkçe kelimeler var."
   },
   {
    "feature": "n_hyphens_host",
@@ -258,6 +285,36 @@
    "text": "Adreste '@' işareti var; bu, kullanıcıyı yanıltmak için kullanılır."
   },
   {
+   "feature": "tr_tr_in_foreign_tld",
+   "op": ">",
+   "value": 0,
+   "text": "Adres Türkiye'ye aitmiş gibi 'tr' ifadesi içeriyor ancak alan uzantısı .tr değil."
+  },
+  {
+   "feature": "tr_leet_brand",
+   "op": ">",
+   "value": 0,
+   "text": "Marka adı rakam veya benzer karakterlerle gizlenmiş (ör. 0 yerine o, 1 yerine i)."
+  },
+  {
+   "feature": "len_url",
+   "op": ">=",
+   "value": 120,
+   "text": "Adres alışılmadık derecede uzun."
+  },
+  {
+   "feature": "susp_tld",
+   "op": ">",
+   "value": 0,
+   "text": "Alan uzantısı kötü amaçlı sitelerde sık görülen türden (ör. .xyz, .top, .click)."
+  },
+  {
+   "feature": "tr_fake_gov",
+   "op": ">",
+   "value": 0,
+   "text": "Adres resmî kurum gibi görünüyor ancak gerçek bir .gov.tr alan adı değil."
+  },
+  {
    "feature": "tr_brand_mismatch",
    "op": ">",
    "value": 0,
@@ -268,18 +325,6 @@
    "op": ">=",
    "value": 1,
    "text": "Alan adının kendisinde aldatıcı kelimeler (giriş, doğrula, güncelle vb.) geçiyor."
-  },
-  {
-   "feature": "tr_tr_in_foreign_tld",
-   "op": ">",
-   "value": 0,
-   "text": "Adres Türkiye'ye aitmiş gibi 'tr' ifadesi içeriyor ancak alan uzantısı .tr değil."
-  },
-  {
-   "feature": "susp_tld",
-   "op": ">",
-   "value": 0,
-   "text": "Alan uzantısı kötü amaçlı sitelerde sık görülen türden (ör. .xyz, .top, .click)."
   },
   {
    "feature": "has_ip",

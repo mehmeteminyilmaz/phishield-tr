@@ -3,8 +3,8 @@ import math
 import re
 from urllib.parse import urlparse
 
-from .brands import (BRANDS, OFFICIAL, SUSPICIOUS_TLDS, TRAP_WORDS, deleet, fold,
-                     registrable)
+from .brands import (BRANDS, OFFICIAL, RESTRICTED_TR_SUFFIXES, SUSPICIOUS_TLDS, TRAP_WORDS,
+                     deleet, fold, registrable)
 
 IP_RE = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
 
@@ -48,20 +48,24 @@ def extract(url: str) -> dict:
     labels = host.split(".")
     tld = labels[-1] if labels else ""
     sub = ".".join(labels[:-len(reg.split("."))]) if len(labels) > len(reg.split(".")) else ""
-    path = u.path + ("?" + u.query if u.query else "")
-    raw = url.lower()
+    # Exclude query tracking parameters (?gs_lcrp=..., ?utm_..., ?fbclid=...) from path/URL length & entropy
+    # so search engines, analytics links, and e-commerce filters do not trigger length/entropy false alarms.
+    path = u.path
+    base_url = f"{u.scheme}://{host}{path}"
+    n_params = min(u.query.count("&") + (1 if u.query else 0), 10)
     f = {
-        "len_url": len(url), "len_host": len(host), "len_path": len(path),
+        "len_url": len(base_url), "len_host": len(host), "len_path": len(path),
         "n_dots": host.count("."), "n_subdomains": len(sub.split(".")) if sub else 0,
         "n_hyphens_host": host.count("-"), "n_digits_host": sum(c.isdigit() for c in host),
-        "digit_ratio_url": sum(c.isdigit() for c in url) / max(len(url), 1),
+        "digit_ratio_url": sum(c.isdigit() for c in base_url) / max(len(base_url), 1),
         "has_ip": int(bool(IP_RE.match(host))), "has_at": int("@" in url),
         "is_https": int(u.scheme == "https"), "has_port": int(u.port not in (None, 80, 443)) if _safe_port(u) else 0,
-        "n_params": u.query.count("&") + (1 if u.query else 0),
+        "n_params": n_params,
         "entropy_host": _entropy(reg.split(".")[0]), "entropy_path": _entropy(path),
         "susp_tld": int(tld in SUSPICIOUS_TLDS), "is_tr_tld": int(tld == "tr"),
+        "is_restricted_tr": int(host.endswith(RESTRICTED_TR_SUFFIXES)),
         "has_punycode": int("xn--" in host),
-        "non_ascii": int(any(ord(c) > 127 for c in url)),
+        "non_ascii": int(any(ord(c) > 127 for c in base_url)),
         "double_slash_path": int("//" in u.path),
         "has_shortener": int(reg in {"bit.ly", "tinyurl.com", "t.co", "goo.gl", "cutt.ly", "is.gd"}),
     }

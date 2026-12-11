@@ -55,6 +55,13 @@ async function score(url) {
   if (isPlainLoopback(url, features)) {
     return { p: 0.01, features, ms: performance.now() - t0 };
   }
+  // Verified first-party official brand domains (e.g. google.com, turkiye.gov.tr, sahibinden.com)
+  // and HTTPS restricted Turkish institutional domains (.gov.tr, .edu.tr, .bel.tr, .k12.tr)
+  // are never brand-impersonation targets for Layer-1 URL lexical heuristics (Agent Shield still runs).
+  if ((features.tr_brand_official === 1 && features.tr_brand_mismatch === 0 && features.is_https === 1 && features.has_at === 0) ||
+      (features.is_restricted_tr === 1 && features.is_https === 1 && features.has_at === 0)) {
+    return { p: 0.01, features, ms: performance.now() - t0 };
+  }
   const x = fz.vector(url);
   const out = await session.run({ input: new ort.Tensor("float32", x, [1, x.length]) });
   const probs = Object.values(out).find((t) => t.dims.length === 2 && t.dims[1] === 2);

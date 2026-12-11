@@ -45,14 +45,25 @@ BENIGN_PATHS_GLOBAL = [
     "/watch?v={vid}", "/shorts/{vid}", "/dp/{vid}?ref={w}",
     "/articles/2026/{m}/{w}-{w2}-{w3}-{n}", "/@{u}/{w}-{w2}-{vid}",
     "/{w}/{w2}?utm_source={w3}&utm_medium=web",
+    "/search?q={w}+{w2}+{u}&oq={w}+{w2}&gs_lcrp={vid}{vid}&sourceid=chrome&ie=UTF-8",
+    "/search?q={w}&rlz=1C1GCEU&oq={w}&gs_lcrp={vid}&sclient=gws-wiz&ved={vid}&ei={vid}&uact=5",
+    "/chat/{uuid}", "/c/{uuid}", "/app/{vid}", "/drive/{vid}{vid}?usp=sharing",
+    "/mail/u/0/", "/console/home?region=eu-central-1&state={vid}&hashArgs={w}",
 ]
 BENIGN_PATHS_TR = [
     "", "/", "/", "/iletisim", "/hakkimizda", "/giris", "/hesabim",
     "/urun/{n}", "/haber/{n}", "/kategori/{w}", "/blog/{w}-{w2}",
     "/{w}-{w2}-p-{n}", "/ilan/{w}-{w2}-{n}/detay", "/ara?q={w}",
+    "/sr?q={w}+{w2}&qt={w}&st={w}&os=1&sst=BEST_SELLER&pi=2",
+    "/oibs/std/login.aspx", "/tr/duyuru/{n}", "/akademik/{u}",
+    "/search?q={w}+{u}&oq={w}&gs_lcrp={vid}{vid}&sourceid=chrome&ie=UTF-8",
 ]
 
-GLOBAL_BRANDS = {"paypal", "microsoft", "google", "binance"}
+GLOBAL_BRANDS = {
+    "paypal", "microsoft", "google", "binance", "youtube", "github", "amazon",
+    "apple", "linkedin", "instagram", "facebook", "chatgpt", "claude",
+    "huggingface", "kaggle", "wikipedia",
+}
 TR_BRAND_LIST = sorted(b for b in BRANDS if b not in GLOBAL_BRANDS)
 # Strict 50/50 brand split: training augmentation never touches HELD_OUT_TR_BRANDS
 TRAIN_TR_BRANDS = [
@@ -86,9 +97,13 @@ def _rvid(rng, n=11):
     return "".join(rng.choices(alphabet, k=n))
 
 
+BENIGN_SUBS = ["", "", "", "www.", "www.", "www.", "mail.", "app.", "portal.", "obs.", "docs.", "console.", "giris."]
+
+
 def benign_url(domain, rng=random):
     is_tr = domain.endswith(".tr") or any(domain in BRANDS[b] for b in TR_BRAND_LIST)
     paths = BENIGN_PATHS_TR if is_tr else BENIGN_PATHS_GLOBAL
+    uuid = f"{_rs(8)}-{_rs(4)}-4{_rs(3)}-a{_rs(3)}-{_rs(12)}"
     p = rng.choice(paths).format(
         n=rng.randint(1, 999999),
         m=rng.randint(1, 12),
@@ -97,8 +112,10 @@ def benign_url(domain, rng=random):
         w3=rng.choice(BENIGN_WORDS),
         u="".join(rng.choices(string.ascii_lowercase, k=rng.randint(5, 14))),
         vid=_rvid(rng, 11),
+        uuid=uuid,
     )
-    return f"https://{rng.choice(['', 'www.'])}{domain}{p}"
+    sub = rng.choice(BENIGN_SUBS) if rng.random() < 0.25 else rng.choice(["", "www."])
+    return f"https://{sub}{domain}{p}"
 
 
 def official_urls(n, brands=None):
@@ -209,8 +226,8 @@ def build(n_benign=60000, n_tr_aug=1800, seed=7, test_frac=0.25):
     benign = pd.DataFrame({"url": [benign_url(d, rng) for d in benign_dom],
                            "ts": [rng.randint(lo, hi) for _ in benign_dom],
                            "source": "tranco", "label": 0})
-    off_train = pd.DataFrame({"url": official_urls(600, TRAIN_TR_BRANDS + list(GLOBAL_BRANDS)),
-                              "ts": [rng.randint(lo, int(lo + 0.7 * (hi - lo))) for _ in range(600)],
+    off_train = pd.DataFrame({"url": official_urls(1800, TRAIN_TR_BRANDS + list(GLOBAL_BRANDS)),
+                              "ts": [rng.randint(lo, int(lo + 0.7 * (hi - lo))) for _ in range(1800)],
                               "source": "official_tr", "label": 0})
     df = pd.concat([phish, benign, off_train], ignore_index=True)
     counts = df[df.label == 1].url.map(lambda u: registrable(_host(u))).value_counts()
