@@ -12,19 +12,28 @@ Phishield-TR (working codename: *Kalkan*) is a privacy-first, Turkey-focused phi
 
 ![Phishield-TR Architecture](docs/architecture.svg)
 
+## Live Extension Preview
+
+**1. Phishing Impersonation Warning (On-Device ONNX + SHAP-Ordered Turkish Reasoning)**
+![Phishield-TR Phishing Warning Banner](docs/demo-phishing.png)
+
+**2. Agent Shield (*Ajan Kalkani*) — Indirect Prompt-Injection Detection on Hidden DOM Content**
+![Phishield-TR Agent Shield Banner](docs/demo-agent-shield.png)
+
 ---
 
 ## Contents
 
-1. [Key Contributions](#key-contributions)
-2. [Architecture](#architecture)
-3. [Evaluation & Results](#evaluation--results)
-4. [Turkish Explainability (SHAP -> Templates)](#turkish-explainability-shap---templates)
-5. [Agent Shield (Ajan Kalkani)](#agent-shield-ajan-kalkani)
-6. [Quick Start](#quick-start)
-7. [Browser Extension & Local Demo](#browser-extension--local-demo)
-8. [Repository Layout](#repository-layout)
-9. [What Was Not Done (Limitations)](#what-was-not-done-limitations)
+1. [Live Extension Preview](#live-extension-preview)
+2. [Key Contributions](#key-contributions)
+3. [Architecture](#architecture)
+4. [Evaluation & Results](#evaluation--results)
+5. [Turkish Explainability (SHAP -> Templates)](#turkish-explainability-shap---templates)
+6. [Agent Shield (Ajan Kalkani)](#agent-shield-ajan-kalkani)
+7. [Quick Start](#quick-start)
+8. [Browser Extension & Local Demo](#browser-extension--local-demo)
+9. [Repository Layout](#repository-layout)
+10. [What Was Not Done (Limitations)](#what-was-not-done-limitations)
 
 ---
 
@@ -35,7 +44,7 @@ Phishield-TR (working codename: *Kalkan*) is a privacy-first, Turkey-focused phi
    - **Layer 1 (Always-on, instant):** 32 lexical and Turkey-specific URL features scored by an adversarially retrained GBDT via ONNX Runtime Web.
    - **Layer 2 (Triggered on uncertainty):** When Layer 1 falls in the uncertain band, the content script inspects DOM structure—credential forms posting cross-domain or to raw IPs, password inputs over HTTP, brand claims in `<title>`/headings mismatched against the registrable domain, and hidden cross-origin iframes—fusing evidence via noisy-OR.
    - **Layer 3 (Planned):** Opt-in visual/logo similarity for zero-day clones hosted on clean domains.
-3. **Privacy First (Zero URL Telemetry).** Feature extraction, ONNX inference, DOM inspection, and Turkish explanation rendering run locally inside a Chrome Manifest V3 extension (`permissions: ["storage"]` only). Visited URLs are never transmitted to an external server.
+3. **Privacy First (Zero URL Telemetry).** Feature extraction, ONNX inference, DOM inspection, and Turkish explanation rendering run locally inside a Chrome Manifest V3 extension (`permissions: ["storage", "activeTab"]`, zero external host permissions). Visited URLs are never transmitted to an external server.
 4. **Adversarial Robustness Evaluation.** Beyond clean test accuracy, Phishield-TR evaluates evasion under a six-operator black-box URL mutation engine, a 20-query adaptive black-box attacker, and a continuous white-box FGSM/PGD benchmark on an MLP trained over the same features.
 5. **Agent Shield (*Ajan Kalkani*).** Scans pages for indirect prompt-injection instructions hidden from human readers via `display:none`, zero-opacity/zero-font/off-screen CSS, white-on-white text, HTML comments, `alt`/`aria-label`/`meta` attributes, and invisible Unicode tag characters (ASCII smuggling), covering both Turkish and English override patterns.
 
