@@ -1,23 +1,23 @@
 {
   "data": {
     "train": {
-      "n": 62648,
-      "phish": 16385,
+      "n": 61694,
+      "phish": 15534,
       "sources": {
-        "tranco": 45855,
-        "phishtank": 12610,
-        "phishing_database": 1975,
+        "tranco": 45756,
+        "phishtank": 12579,
         "tr_brand_aug": 1800,
-        "official_tr": 408
+        "phishing_database": 1155,
+        "official_tr": 404
       }
     },
     "test": {
-      "n": 25934,
+      "n": 26051,
       "phish": 10582
     },
     "tr_real": {
-      "n": 2386,
-      "phish": 1045
+      "n": 3212,
+      "phish": 1870
     },
     "tr_heldout_brands_test": {
       "n": 3000,
@@ -46,104 +46,104 @@
     "generic": {
       "threshold": 0.44,
       "main_test": {
-        "precision": 0.9891,
-        "recall": 0.8384,
-        "fpr": 0.00638,
-        "roc_auc": 0.985,
-        "pr_auc": 0.983
+        "precision": 0.9879,
+        "recall": 0.8048,
+        "fpr": 0.00672,
+        "roc_auc": 0.9782,
+        "pr_auc": 0.976
       },
       "tr_real": {
-        "precision": 0.9704,
-        "recall": 0.8775,
-        "fpr": 0.02088,
-        "roc_auc": 0.9789,
-        "pr_auc": 0.9794
+        "precision": 0.9581,
+        "recall": 0.5754,
+        "fpr": 0.03502,
+        "roc_auc": 0.8407,
+        "pr_auc": 0.9067
       },
       "tr_synthetic": {
-        "precision": 0.9569,
-        "recall": 0.9927,
-        "fpr": 0.04467,
-        "roc_auc": 0.9982,
-        "pr_auc": 0.9986
+        "precision": 0.9426,
+        "recall": 0.9967,
+        "fpr": 0.06067,
+        "roc_auc": 0.9993,
+        "pr_auc": 0.9994
       }
     },
     "generic+turkey": {
-      "threshold": 0.43,
+      "threshold": 0.42,
       "main_test": {
-        "precision": 0.9918,
-        "recall": 0.825,
-        "fpr": 0.00469,
-        "roc_auc": 0.9834,
-        "pr_auc": 0.9819
+        "precision": 0.9891,
+        "recall": 0.7966,
+        "fpr": 0.00601,
+        "roc_auc": 0.9763,
+        "pr_auc": 0.9748
       },
       "tr_real": {
-        "precision": 0.9695,
-        "recall": 0.9426,
-        "fpr": 0.02312,
-        "roc_auc": 0.9923,
-        "pr_auc": 0.992
+        "precision": 0.9655,
+        "recall": 0.6578,
+        "fpr": 0.03279,
+        "roc_auc": 0.881,
+        "pr_auc": 0.9281
       },
       "tr_synthetic": {
-        "precision": 0.9881,
+        "precision": 0.9753,
         "recall": 1.0,
-        "fpr": 0.012,
+        "fpr": 0.02533,
         "roc_auc": 1.0,
         "pr_auc": 1.0
       }
     }
   },
   "host_only_main_test": {
-    "precision": 0.9667,
-    "recall": 0.5193,
-    "fpr": 0.01231,
-    "roc_auc": 0.8636,
-    "pr_auc": 0.8718
+    "precision": 0.9442,
+    "recall": 0.5294,
+    "fpr": 0.0214,
+    "roc_auc": 0.8673,
+    "pr_auc": 0.8675
   },
   "attack_before": {
-    "clean_recall_on_sample": 0.8355,
-    "n_detected_clean": 1671,
-    "benign_words": 0.0826,
-    "subdomain_inflate": 0.0239,
-    "char_swap": 0.1065,
-    "tld_https": 0.0473,
-    "strip_path": 0.471,
-    "decoy_ref": 0.0192,
-    "mixed": 0.1209,
-    "adaptive_20_queries": 0.5769
+    "clean_recall_on_sample": 0.8065,
+    "n_detected_clean": 1613,
+    "benign_words": 0.1228,
+    "subdomain_inflate": 0.0099,
+    "char_swap": 0.0769,
+    "tld_https": 0.0496,
+    "strip_path": 0.4594,
+    "decoy_ref": 0.2579,
+    "mixed": 0.1872,
+    "adaptive_20_queries": 0.5927
   },
-  "robust_threshold": 0.73,
+  "robust_threshold": 0.74,
   "attack_after": {
-    "clean_recall_on_sample": 0.8475,
-    "n_detected_clean": 1695,
-    "benign_words": 0.0956,
-    "subdomain_inflate": 0.0041,
-    "char_swap": 0.0342,
-    "tld_https": 0.059,
-    "strip_path": 0.3499,
-    "decoy_ref": 0.0,
-    "mixed": 0.0755,
-    "adaptive_20_queries": 0.4513
+    "clean_recall_on_sample": 0.8035,
+    "n_detected_clean": 1607,
+    "benign_words": 0.1413,
+    "subdomain_inflate": 0.0093,
+    "char_swap": 0.0268,
+    "tld_https": 0.079,
+    "strip_path": 0.4207,
+    "decoy_ref": 0.0212,
+    "mixed": 0.0952,
+    "adaptive_20_queries": 0.4879
   },
   "robust_main_test": {
-    "precision": 0.9917,
-    "recall": 0.8433,
-    "fpr": 0.00489,
-    "roc_auc": 0.9839,
-    "pr_auc": 0.982
+    "precision": 0.9903,
+    "recall": 0.7993,
+    "fpr": 0.00537,
+    "roc_auc": 0.9782,
+    "pr_auc": 0.9745
   },
   "robust_tr_real": {
-    "precision": 0.9796,
-    "recall": 0.9177,
-    "fpr": 0.01491,
-    "roc_auc": 0.9891,
-    "pr_auc": 0.9893
+    "precision": 0.9923,
+    "recall": 0.6203,
+    "fpr": 0.00671,
+    "roc_auc": 0.7969,
+    "pr_auc": 0.8902
   },
   "robust_tr_synthetic": {
-    "precision": 0.9875,
+    "precision": 0.9914,
     "recall": 1.0,
-    "fpr": 0.01267,
+    "fpr": 0.00867,
     "roc_auc": 1.0,
     "pr_auc": 1.0
   },
-  "latency_ms_python_per_url": 2.577
+  "latency_ms_python_per_url": 2.538
 }

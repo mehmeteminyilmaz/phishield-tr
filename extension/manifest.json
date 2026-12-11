@@ -3,7 +3,7 @@
   "name": "Phishield-TR",
   "version": "0.1.0",
   "description": "Gizlilik öncelikli oltalama koruması: adresleriniz cihazınızdan çıkmaz. Türkiye odaklı tespit ve Ajan Kalkanı.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "activeTab"],
   "background": { "service_worker": "src/background.js", "type": "module" },
   "action": { "default_popup": "src/popup.html", "default_title": "Phishield-TR" },
   "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["src/content.js"], "run_at": "document_idle" }],

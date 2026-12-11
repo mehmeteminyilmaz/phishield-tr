@@ -38,13 +38,18 @@ TLDS_BAD = ["xyz", "top", "click", "icu", "site", "online", "cfd", "sbs", "shop"
 FREE_HOST = ["000webhostapp.com", "workers.dev", "blogspot.com", "weebly.com", "web.app", "github.io", "netlify.app"]
 
 BENIGN_PATHS_GLOBAL = [
-    "", "/", "/about", "/contact", "/login", "/index.html", "/account/settings",
+    "", "/", "/", "/", "/about", "/contact", "/login", "/index.html", "/account/settings",
     "/news/{n}", "/products/{n}", "/p/{n}", "/blog/{w}-{w2}", "/docs/{w}",
     "/category/{w}", "/search?q={w}", "/en/{w}/{w2}", "/help/{w}",
+    "/{u}/{w}-{w2}", "/{u}/{w}-{w2}/blob/main/README.md", "/{u}/{w}-{w2}/issues/{n}",
+    "/watch?v={vid}", "/shorts/{vid}", "/dp/{vid}?ref={w}",
+    "/articles/2026/{m}/{w}-{w2}-{w3}-{n}", "/@{u}/{w}-{w2}-{vid}",
+    "/{w}/{w2}?utm_source={w3}&utm_medium=web",
 ]
 BENIGN_PATHS_TR = [
-    "", "/", "/iletisim", "/hakkimizda", "/giris", "/hesabim",
+    "", "/", "/", "/iletisim", "/hakkimizda", "/giris", "/hesabim",
     "/urun/{n}", "/haber/{n}", "/kategori/{w}", "/blog/{w}-{w2}",
+    "/{w}-{w2}-p-{n}", "/ilan/{w}-{w2}-{n}/detay", "/ara?q={w}",
 ]
 
 GLOBAL_BRANDS = {"paypal", "microsoft", "google", "binance"}
@@ -76,10 +81,23 @@ def _rs(n=6):
     return "".join(random.choices(string.ascii_lowercase + string.digits, k=n))
 
 
+def _rvid(rng, n=11):
+    alphabet = string.ascii_letters + string.digits + "_-"
+    return "".join(rng.choices(alphabet, k=n))
+
+
 def benign_url(domain, rng=random):
     is_tr = domain.endswith(".tr") or any(domain in BRANDS[b] for b in TR_BRAND_LIST)
     paths = BENIGN_PATHS_TR if is_tr else BENIGN_PATHS_GLOBAL
-    p = rng.choice(paths).format(n=rng.randint(1, 99999), w=rng.choice(BENIGN_WORDS), w2=rng.choice(BENIGN_WORDS))
+    p = rng.choice(paths).format(
+        n=rng.randint(1, 999999),
+        m=rng.randint(1, 12),
+        w=rng.choice(BENIGN_WORDS),
+        w2=rng.choice(BENIGN_WORDS),
+        w3=rng.choice(BENIGN_WORDS),
+        u="".join(rng.choices(string.ascii_lowercase, k=rng.randint(5, 14))),
+        vid=_rvid(rng, 11),
+    )
     return f"https://{rng.choice(['', 'www.'])}{domain}{p}"
 
 

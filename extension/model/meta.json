@@ -1,21 +1,21 @@
 {
  "priority": {
-  "tr_brand_mismatch": 0.0,
-  "tr_fake_gov": 0.27935,
-  "tr_leet_brand": 0.66374,
-  "tr_trap_words": 0.50224,
-  "tr_trap_in_host": 0.01009,
-  "tr_brand_in_path_only": 1.95782,
-  "tr_tr_in_foreign_tld": 0.23076,
-  "susp_tld": 0.00141,
+  "tr_brand_mismatch": 6e-05,
+  "tr_fake_gov": 0.42053,
+  "tr_leet_brand": 0.76402,
+  "tr_trap_words": 1.47145,
+  "tr_trap_in_host": 0.0,
+  "tr_brand_in_path_only": 2.34414,
+  "tr_tr_in_foreign_tld": 0.0,
+  "susp_tld": 0.0,
   "has_ip": 0.0,
-  "n_subdomains": 0.88146,
-  "n_hyphens_host": 0.42166,
-  "is_https": 3.84987,
-  "has_punycode": 0.00283,
-  "has_at": 1.9568,
+  "n_subdomains": 0.47077,
+  "n_hyphens_host": 0.36666,
+  "is_https": 4.74858,
+  "has_punycode": 0.0,
+  "has_at": 0.0884,
   "entropy_host": 0.0,
-  "len_url": 1.01923
+  "len_url": 1.62633
  },
  "features": [
   "len_url",
@@ -51,10 +51,10 @@
   "tr_fake_gov",
   "tr_tr_in_foreign_tld"
  ],
- "threshold": 0.7300000000000001,
+ "threshold": 0.7400000000000001,
  "band": [
-  0.292,
-  0.7300000000000001
+  0.296,
+  0.7400000000000001
  ],
  "brands": {
   "turkiye": [
@@ -216,28 +216,10 @@
    "text": "Marka adı yalnızca adresin yol kısmında geçiyor; sitenin gerçek alan adı bu marka değil."
   },
   {
-   "feature": "has_at",
-   "op": ">",
-   "value": 0,
-   "text": "Adreste '@' işareti var; bu, kullanıcıyı yanıltmak için kullanılır."
-  },
-  {
    "feature": "len_url",
    "op": ">=",
    "value": 120,
    "text": "Adres alışılmadık derecede uzun."
-  },
-  {
-   "feature": "n_subdomains",
-   "op": ">=",
-   "value": 3,
-   "text": "Çok sayıda alt alan adı kullanılmış; gerçek adresi gizlemek için sık başvurulan bir yöntemdir."
-  },
-  {
-   "feature": "tr_leet_brand",
-   "op": ">",
-   "value": 0,
-   "text": "Marka adı rakam veya benzer karakterlerle gizlenmiş (ör. 0 yerine o, 1 yerine i)."
   },
   {
    "feature": "tr_trap_words",
@@ -246,10 +228,16 @@
    "text": "Adreste 'doğrula', 'askıya', 'borç', 'kargo' gibi aldatmaya yönelik Türkçe kelimeler var."
   },
   {
-   "feature": "n_hyphens_host",
+   "feature": "tr_leet_brand",
+   "op": ">",
+   "value": 0,
+   "text": "Marka adı rakam veya benzer karakterlerle gizlenmiş (ör. 0 yerine o, 1 yerine i)."
+  },
+  {
+   "feature": "n_subdomains",
    "op": ">=",
-   "value": 2,
-   "text": "Alan adında çok sayıda tire var."
+   "value": 3,
+   "text": "Çok sayıda alt alan adı kullanılmış; gerçek adresi gizlemek için sık başvurulan bir yöntemdir."
   },
   {
    "feature": "tr_fake_gov",
@@ -258,28 +246,16 @@
    "text": "Adres resmî kurum gibi görünüyor ancak gerçek bir .gov.tr alan adı değil."
   },
   {
-   "feature": "tr_tr_in_foreign_tld",
-   "op": ">",
-   "value": 0,
-   "text": "Adres Türkiye'ye aitmiş gibi 'tr' ifadesi içeriyor ancak alan uzantısı .tr değil."
-  },
-  {
-   "feature": "tr_trap_in_host",
+   "feature": "n_hyphens_host",
    "op": ">=",
-   "value": 1,
-   "text": "Alan adının kendisinde aldatıcı kelimeler (giriş, doğrula, güncelle vb.) geçiyor."
+   "value": 2,
+   "text": "Alan adında çok sayıda tire var."
   },
   {
-   "feature": "has_punycode",
+   "feature": "has_at",
    "op": ">",
    "value": 0,
-   "text": "Alan adı görsel olarak benzeyen özel karakterler (punycode) içeriyor."
-  },
-  {
-   "feature": "susp_tld",
-   "op": ">",
-   "value": 0,
-   "text": "Alan uzantısı kötü amaçlı sitelerde sık görülen türden (ör. .xyz, .top, .click)."
+   "text": "Adreste '@' işareti var; bu, kullanıcıyı yanıltmak için kullanılır."
   },
   {
    "feature": "tr_brand_mismatch",
@@ -288,10 +264,34 @@
    "text": "Adres bilinen bir markanın (banka, e-Devlet, kargo, e-ticaret vb.) adını taşıyor ama alan adı o markaya ait değil."
   },
   {
+   "feature": "tr_trap_in_host",
+   "op": ">=",
+   "value": 1,
+   "text": "Alan adının kendisinde aldatıcı kelimeler (giriş, doğrula, güncelle vb.) geçiyor."
+  },
+  {
+   "feature": "tr_tr_in_foreign_tld",
+   "op": ">",
+   "value": 0,
+   "text": "Adres Türkiye'ye aitmiş gibi 'tr' ifadesi içeriyor ancak alan uzantısı .tr değil."
+  },
+  {
+   "feature": "susp_tld",
+   "op": ">",
+   "value": 0,
+   "text": "Alan uzantısı kötü amaçlı sitelerde sık görülen türden (ör. .xyz, .top, .click)."
+  },
+  {
    "feature": "has_ip",
    "op": ">",
    "value": 0,
    "text": "Adres alan adı yerine doğrudan IP numarası kullanıyor."
+  },
+  {
+   "feature": "has_punycode",
+   "op": ">",
+   "value": 0,
+   "text": "Alan adı görsel olarak benzeyen özel karakterler (punycode) içeriyor."
   },
   {
    "feature": "entropy_host",
