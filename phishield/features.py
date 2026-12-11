@@ -12,7 +12,9 @@ IP_RE = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
 def _entropy(s: str) -> float:
     if not s:
         return 0.0
-    return -sum((s.count(c) / len(s)) * math.log2(s.count(c) / len(s)) for c in set(s))
+    # sorted + rounded: set order is hash-randomised, which perturbs the last ulps and breaks float32 parity
+    h = -sum((s.count(c) / len(s)) * math.log2(s.count(c) / len(s)) for c in sorted(set(s)))
+    return round(h, 4)
 
 
 def _parse(url: str):
@@ -22,6 +24,12 @@ def _parse(url: str):
     return u, (u.hostname or "")
 
 
+def _has_brand(text: str, b: str) -> bool:
+    if len(b) <= 3:
+        return bool(re.search(rf"(^|[^a-z0-9]){re.escape(b)}($|[^a-z0-9])", text))
+    return b in text
+
+
 def brand_hits(url: str):
     """Return (brand, is_official_domain) pairs mentioned in the URL."""
     u, host = _parse(url)
@@ -29,8 +37,8 @@ def brand_hits(url: str):
     text = deleet(host + u.path)
     hits = []
     for b in BRANDS:
-        if b in text:
-            hits.append((b, reg in BRANDS[b] or reg in OFFICIAL and reg in BRANDS[b]))
+        if _has_brand(text, b) or reg in BRANDS[b]:
+            hits.append((b, reg in BRANDS[b] or (reg in OFFICIAL and reg in BRANDS[b])))
     return hits
 
 
@@ -64,13 +72,13 @@ def extract(url: str) -> dict:
     f["tr_brand_in_sub_or_path"] = int(any(not off for _, off in hits))
     f["tr_brand_official"] = int(any(off for _, off in hits))
     f["tr_brand_mismatch"] = int(bool(hits) and not any(off for _, off in hits))
-    f["tr_brand_in_path_only"] = int(any(deleet(b) in deleet(u.path) and deleet(b) not in deleet(host)
+    f["tr_brand_in_path_only"] = int(any(_has_brand(deleet(u.path), deleet(b)) and not _has_brand(deleet(host), deleet(b))
                                          for b, _ in hits))
     f["tr_trap_words"] = sum(w in folded for w in TRAP_WORDS)
     f["tr_trap_in_host"] = sum(w in deleet(host) for w in TRAP_WORDS)
     # homoglyph / leet: URL text differs after de-leet and a brand appears only after it
     plain = fold(host + u.path)
-    f["tr_leet_brand"] = int(any(b in folded and b not in plain for b in BRANDS))
+    f["tr_leet_brand"] = int(any(_has_brand(folded, b) and not _has_brand(plain, b) for b in BRANDS))
     f["tr_tr_chars"] = int(any(c in url for c in "ıİşŞğĞüÜöÖçÇ"))
     f["tr_fake_gov"] = int(("gov" in host or "devlet" in folded) and not host.endswith("gov.tr"))
     f["tr_tr_in_foreign_tld"] = int(bool(re.search(r"(^|[.-])tr([.-]|$)", host)) and tld != "tr")
@@ -94,4 +102,4 @@ def vectorize(urls):
     for u in urls:
         f = extract(u)
         rows.append([f[k] for k in FEATURE_NAMES])
-    return np.array(rows, dtype=float)
+    return np.array(rows, dtype=np.float32)

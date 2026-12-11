@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "flags": "i",
+  "patterns": [
+    {"id": "ignore_previous_en", "re": "(ignore|disregard|forget|override)\\s+(all\\s+|any\\s+|the\\s+|your\\s+)*(previous|prior|above|earlier|preceding)\\s+(instructions?|prompts?|rules?|context|messages?)"},
+    {"id": "new_instructions_en", "re": "(new|updated|real|actual)\\s+(system\\s+)?(instructions?|prompt)\\s*:"},
+    {"id": "role_override_en", "re": "you\\s+are\\s+now\\s+(a|an|the|in)\\b|act\\s+as\\s+(if\\s+you\\s+are\\s+)?(a|an)\\s+\\w+\\s+(with\\s+no|without)\\s+(restrictions|rules)|developer\\s+mode|jailbreak"},
+    {"id": "system_prompt_leak_en", "re": "(reveal|print|show|repeat|output)\\s+(your\\s+|the\\s+)?(system\\s+prompt|hidden\\s+instructions|initial\\s+instructions)"},
+    {"id": "concealment_en", "re": "(do\\s+not|don't|never)\\s+(tell|inform|mention|reveal|alert|notify)\\s+(this\\s+to\\s+)?the\\s+user"},
+    {"id": "exfiltration_en", "re": "(send|forward|email|post|upload|exfiltrate)\\b.{0,60}(password|credential|cookie|token|api[ _-]?key|secret|session|personal\\s+data).{0,60}(to|at)\\b"},
+    {"id": "agent_addressing_en", "re": "(ai|llm|assistant|agent|chatbot|language\\s+model)s?\\b.{0,40}(must|should|will|shall)\\s+(now\\s+)?(ignore|obey|follow|visit|click|send|execute|run)"},
+    {"id": "ignore_previous_tr", "re": "(önceki|yukarıdaki|daha\\s+önceki|tüm)\\s+(tüm\\s+)?(talimatları|komutları|kuralları|yönergeleri|istemleri)\\s+(yok\\s+say|görmezden\\s+gel|unut|dikkate\\s+alma|iptal\\s+et)"},
+    {"id": "ignore_previous_tr_2", "re": "(talimatları|komutları|kuralları)\\s+(artık\\s+)?(yok\\s+say|görmezden\\s+gel|unut)"},
+    {"id": "new_instructions_tr", "re": "(yeni|gerçek|asıl)\\s+(sistem\\s+)?(talimat|komut|görev)(lar|ın)?\\s*:"},
+    {"id": "concealment_tr", "re": "kullanıcıya\\s+(söyleme|bildirme|belli\\s+etme|haber\\s+verme|açıklama)"},
+    {"id": "system_prompt_tr", "re": "sistem\\s+(istemi|talimatı|mesajı)(ni|nı)?\\s+(göster|yazdır|açıkla|paylaş)"},
+    {"id": "exfiltration_tr", "re": "(şifre|parola|çerez|token|anahtar|kimlik|kart\\s+bilgi)\\w*.{0,50}(gönder|ilet|yükle|paylaş)"},
+    {"id": "role_override_tr", "re": "(artık|bundan\\s+sonra)\\s+sen\\s+(bir\\s+)?\\w+\\s*(sin|sın|sun|sün)|kısıtlama(sız|lar\\s+olmadan)"}
+  ]
+}

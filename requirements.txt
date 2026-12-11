@@ -1,4 +1,5 @@
 numpy
 pandas
 scikit-learn
-
+pytest
+# optional (ONNX export / SHAP ordering): skl2onnx onnx onnxruntime shap

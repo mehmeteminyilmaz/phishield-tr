@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .panel { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 10; }
+      .box-l1 { fill: #0f2942; stroke: #38bdf8; stroke-width: 1.8; rx: 8; }
+      .box-l2 { fill: #2a1f0d; stroke: #f59e0b; stroke-width: 1.8; rx: 8; }
+      .box-l3 { fill: #1e293b; stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 5 4; rx: 8; }
+      .box-sh { fill: #27133a; stroke: #c084fc; stroke-width: 1.8; rx: 8; }
+      .box-out { fill: #0d2b22; stroke: #34d399; stroke-width: 1.8; rx: 8; }
+      .box-adv { fill: #311319; stroke: #fb7185; stroke-width: 1.6; rx: 8; }
+      .title { fill: #f8fafc; font-size: 16px; font-weight: 700; }
+      .h { fill: #f1f5f9; font-size: 13.5px; font-weight: 700; }
+      .sub { fill: #94a3b8; font-size: 11.5px; }
+      .tag { fill: #cbd5e1; font-size: 10.5px; font-weight: 600; }
+      .arr { stroke: #94a3b8; stroke-width: 1.7; fill: none; marker-end: url(#arrow); }
+      .arr-warn { stroke: #f59e0b; stroke-width: 1.7; fill: none; marker-end: url(#arrow-warn); }
+      .arr-ok { stroke: #34d399; stroke-width: 1.7; fill: none; marker-end: url(#arrow-ok); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" class="bg" rx="12"/>
+  <text x="28" y="34" class="title">Phishield-TR — On-Device Cascaded Detection &amp; Adversarial Evaluation Pipeline</text>
+  <text x="28" y="54" class="sub">Zero URL telemetry: Layer 1 (ONNX WebAssembly), Layer 2 (DOM structure), and Agent Shield execute inside the browser.</text>
+
+  <!-- Browser boundary -->
+  <rect x="24" y="72" width="648" height="344" class="panel"/>
+  <text x="40" y="96" class="tag">BROWSER SANDBOX (MANIFEST V3 · NO NETWORK EGRESS)</text>
+
+  <!-- Input -->
+  <rect x="42" y="122" width="132" height="74" class="panel"/>
+  <text x="56" y="148" class="h">Visited Page</text>
+  <text x="56" y="167" class="sub">URL + Live DOM</text>
+  <text x="56" y="184" class="sub">(TR / Global)</text>
+
+  <!-- Layer 1 -->
+  <rect x="206" y="112" width="234" height="94" class="box-l1"/>
+  <text x="220" y="136" class="h">Layer 1 · Instant URL Model</text>
+  <text x="220" y="155" class="sub">32 lexical + TR brand/leet/lure features</text>
+  <text x="220" y="172" class="sub">Adversarially retrained GBDT -> ONNX</text>
+  <text x="220" y="189" class="tag">Always runs · ~0.1–0.3 ms WASM</text>
+
+  <!-- Layer 2 -->
+  <rect x="206" y="230" width="234" height="86" class="box-l2"/>
+  <text x="220" y="254" class="h">Layer 2 · DOM Structure</text>
+  <text x="220" y="273" class="sub">Cross-domain/IP form action, HTTP pw,</text>
+  <text x="220" y="290" class="sub">brand-domain mismatch, hidden iframe</text>
+  <text x="220" y="306" class="tag">Runs only when Layer 1 is uncertain</text>
+
+  <!-- Layer 3 -->
+  <rect x="206" y="334" width="234" height="64" class="box-l3"/>
+  <text x="220" y="357" class="h">Layer 3 · Visual / Logo Match</text>
+  <text x="220" y="375" class="sub">Planned opt-in module (not active)</text>
+
+  <!-- Agent Shield -->
+  <rect x="42" y="246" width="132" height="152" class="box-sh"/>
+  <text x="54" y="270" class="h">Agent Shield</text>
+  <text x="54" y="287" class="sub">(Ajan Kalkani)</text>
+  <text x="54" y="308" class="sub">CSS-hidden text,</text>
+  <text x="54" y="324" class="sub">HTML comments,</text>
+  <text x="54" y="340" class="sub">alt/aria attrs,</text>
+  <text x="54" y="356" class="sub">Unicode tag chars</text>
+  <text x="54" y="378" class="tag">TR + EN rules</text>
+
+  <!-- Verdict & Turkish Explainer -->
+  <rect x="476" y="142" width="178" height="174" class="box-out"/>
+  <text x="490" y="168" class="h">Verdict &amp; Explainer</text>
+  <text x="490" y="189" class="sub">Noisy-OR fusion (L1+L2)</text>
+  <text x="490" y="208" class="sub">SHAP-ranked Turkish</text>
+  <text x="490" y="224" class="sub">sentence templates</text>
+  <text x="490" y="246" class="sub">Shadow-DOM warning</text>
+  <text x="490" y="262" class="sub">banner + action popup</text>
+  <text x="490" y="292" class="tag">Deterministic · No LLM</text>
+
+  <!-- Offline Training & Adversarial Harness -->
+  <rect x="692" y="72" width="244" height="344" class="panel"/>
+  <text x="708" y="96" class="tag">OFFLINE TRAINING &amp; ADVERSARIAL LAB</text>
+
+  <rect x="708" y="114" width="212" height="84" class="panel"/>
+  <text x="722" y="138" class="h">Time + Domain Split</text>
+  <text x="722" y="157" class="sub">PhishTank + OpenPhish +</text>
+  <text x="722" y="173" class="sub">Phishing.DB TR + Tranco (.tr)</text>
+  <text x="722" y="189" class="tag">0 overlapping domains</text>
+
+  <rect x="708" y="214" width="212" height="96" class="box-adv"/>
+  <text x="722" y="238" class="h">Adversarial Suite</text>
+  <text x="722" y="257" class="sub">1. URL Mutation Engine (6 ops</text>
+  <text x="722" y="273" class="sub">   + 20-query adaptive attacker)</text>
+  <text x="722" y="290" class="sub">2. White-box FGSM / PGD (MLP)</text>
+
+  <rect x="708" y="326" width="212" height="72" class="box-l1"/>
+  <text x="722" y="350" class="h">ONNX + SHAP Export</text>
+  <text x="722" y="369" class="sub">Float32 parity-verified</text>
+  <text x="722" y="385" class="sub">phishield.onnx + meta.json</text>
+
+  <!-- Arrows -->
+  <path d="M 174 156 L 204 156" class="arr"/>
+  <path d="M 108 196 L 108 244" class="arr"/>
+  <path d="M 440 156 L 474 185" class="arr-ok"/>
+  <text x="441" y="146" class="sub" font-size="10">confident</text>
+  <path d="M 323 206 L 323 228" class="arr-warn"/>
+  <text x="330" y="221" class="sub" font-size="10">uncertain band</text>
+  <path d="M 440 272 L 474 252" class="arr-warn"/>
+  <path d="M 174 366 L 495 366 L 495 318" class="arr"/>
+  <path d="M 814 198 L 814 212" class="arr"/>
+  <path d="M 814 310 L 814 324" class="arr"/>
+  <path d="M 708 362 L 664 362 L 664 118 L 442 118" class="arr"/>
+</svg>

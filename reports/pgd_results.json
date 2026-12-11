@@ -1,0 +1,40 @@
+{
+  "mutable_features": [
+    "len_url",
+    "len_host",
+    "len_path",
+    "n_dots",
+    "n_subdomains",
+    "n_hyphens_host",
+    "n_digits_host",
+    "digit_ratio_url",
+    "n_params",
+    "entropy_host",
+    "entropy_path",
+    "tr_trap_words",
+    "tr_trap_in_host"
+  ],
+  "perturbation_space": "L_inf in log1p-standardized continuous URL features, projected to valid bounds",
+  "standard_mlp": {
+    "logit_threshold": 1.461,
+    "clean_recall": 0.6332,
+    "fpr": 0.00573,
+    "fgsm_eps0.25_recall": 0.4029,
+    "pgd20_eps0.25_recall": 0.3973,
+    "fgsm_eps0.5_recall": 0.2861,
+    "pgd20_eps0.5_recall": 0.2616,
+    "fgsm_eps1.0_recall": 0.1707,
+    "pgd20_eps1.0_recall": 0.1004
+  },
+  "pgd_trained_mlp_eps0.5": {
+    "logit_threshold": 1.904,
+    "clean_recall": 0.3765,
+    "fpr": 0.00508,
+    "fgsm_eps0.25_recall": 0.3442,
+    "pgd20_eps0.25_recall": 0.343,
+    "fgsm_eps0.5_recall": 0.2968,
+    "pgd20_eps0.5_recall": 0.2916,
+    "fgsm_eps1.0_recall": 0.3544,
+    "pgd20_eps1.0_recall": 0.2069
+  }
+}

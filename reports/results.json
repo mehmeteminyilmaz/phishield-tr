@@ -1,57 +1,149 @@
 {
-  "generic_only": {
-    "main_test": {
-      "precision": 0.9901,
-      "recall": 0.976,
-      "fpr": 0.0047
+  "data": {
+    "train": {
+      "n": 62648,
+      "phish": 16385,
+      "sources": {
+        "tranco": 45855,
+        "phishtank": 12610,
+        "phishing_database": 1975,
+        "tr_brand_aug": 1800,
+        "official_tr": 408
+      }
     },
-    "tr_testset": {
-      "precision": 1.0,
-      "recall": 0.9787,
-      "fpr": 0.0
+    "test": {
+      "n": 25934,
+      "phish": 10582
+    },
+    "tr_real": {
+      "n": 2386,
+      "phish": 1045
+    },
+    "tr_heldout_brands_test": {
+      "n": 3000,
+      "phish": 1500,
+      "held_out_brands": [
+        "akbank",
+        "arascargo",
+        "denizbank",
+        "halkbank",
+        "hepsiburada",
+        "mngkargo",
+        "papara",
+        "qnbfinansbank",
+        "sahibinden",
+        "turktelekom",
+        "vakifbank",
+        "vodafone",
+        "yapikredi"
+      ]
+    },
+    "domain_overlap_train_test": 0,
+    "domain_overlap_train_tr_real": 0
+  },
+  "time": "2026-12-11",
+  "ablation": {
+    "generic": {
+      "threshold": 0.44,
+      "main_test": {
+        "precision": 0.9891,
+        "recall": 0.8384,
+        "fpr": 0.00638,
+        "roc_auc": 0.985,
+        "pr_auc": 0.983
+      },
+      "tr_real": {
+        "precision": 0.9704,
+        "recall": 0.8775,
+        "fpr": 0.02088,
+        "roc_auc": 0.9789,
+        "pr_auc": 0.9794
+      },
+      "tr_synthetic": {
+        "precision": 0.9569,
+        "recall": 0.9927,
+        "fpr": 0.04467,
+        "roc_auc": 0.9982,
+        "pr_auc": 0.9986
+      }
+    },
+    "generic+turkey": {
+      "threshold": 0.43,
+      "main_test": {
+        "precision": 0.9918,
+        "recall": 0.825,
+        "fpr": 0.00469,
+        "roc_auc": 0.9834,
+        "pr_auc": 0.9819
+      },
+      "tr_real": {
+        "precision": 0.9695,
+        "recall": 0.9426,
+        "fpr": 0.02312,
+        "roc_auc": 0.9923,
+        "pr_auc": 0.992
+      },
+      "tr_synthetic": {
+        "precision": 0.9881,
+        "recall": 1.0,
+        "fpr": 0.012,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
     }
   },
-  "generic+turkey": {
-    "main_test": {
-      "precision": 0.9954,
-      "recall": 0.9909,
-      "fpr": 0.0022
-    },
-    "tr_testset": {
-      "precision": 0.9809,
-      "recall": 0.9913,
-      "fpr": 0.0193
-    }
+  "host_only_main_test": {
+    "precision": 0.9667,
+    "recall": 0.5193,
+    "fpr": 0.01231,
+    "roc_auc": 0.8636,
+    "pr_auc": 0.8718
   },
   "attack_before": {
-    "clean_miss": 0.0091,
-    "benign_words": 0.0104,
-    "subdomain_inflate": 0.0013,
-    "char_swap": 0.0195,
-    "tld_https": 0.0266,
-    "strip_path": 0.0045,
-    "decoy_ref": 0.0052,
-    "mixed": 0.026
+    "clean_recall_on_sample": 0.8355,
+    "n_detected_clean": 1671,
+    "benign_words": 0.0826,
+    "subdomain_inflate": 0.0239,
+    "char_swap": 0.1065,
+    "tld_https": 0.0473,
+    "strip_path": 0.471,
+    "decoy_ref": 0.0192,
+    "mixed": 0.1209,
+    "adaptive_20_queries": 0.5769
   },
+  "robust_threshold": 0.73,
   "attack_after": {
-    "clean_miss": 0.0,
-    "benign_words": 0.0,
-    "subdomain_inflate": 0.0,
-    "char_swap": 0.0006,
-    "tld_https": 0.0006,
-    "strip_path": 0.0,
+    "clean_recall_on_sample": 0.8475,
+    "n_detected_clean": 1695,
+    "benign_words": 0.0956,
+    "subdomain_inflate": 0.0041,
+    "char_swap": 0.0342,
+    "tld_https": 0.059,
+    "strip_path": 0.3499,
     "decoy_ref": 0.0,
-    "mixed": 0.0006
+    "mixed": 0.0755,
+    "adaptive_20_queries": 0.4513
   },
-  "robust_clean_test": {
-    "precision": 0.9929,
+  "robust_main_test": {
+    "precision": 0.9917,
+    "recall": 0.8433,
+    "fpr": 0.00489,
+    "roc_auc": 0.9839,
+    "pr_auc": 0.982
+  },
+  "robust_tr_real": {
+    "precision": 0.9796,
+    "recall": 0.9177,
+    "fpr": 0.01491,
+    "roc_auc": 0.9891,
+    "pr_auc": 0.9893
+  },
+  "robust_tr_synthetic": {
+    "precision": 0.9875,
     "recall": 1.0,
-    "fpr": 0.0035
+    "fpr": 0.01267,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0
   },
-  "robust_tr_testset": {
-    "precision": 0.9759,
-    "recall": 1.0,
-    "fpr": 0.0247
-  },
-  "latency_ms_python_per_url": 1.055
+  "latency_ms_python_per_url": 2.577
 }

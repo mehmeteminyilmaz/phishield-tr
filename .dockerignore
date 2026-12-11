@@ -1,0 +1,11 @@
+.git
+__pycache__
+*.pyc
+.pytest_cache
+data/raw
+models
+extension/node_modules
+extension/vendor
+extension/test/parity.json
+reports/*_log.txt
+reports/*_err.txt

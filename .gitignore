@@ -1,6 +1,14 @@
 __pycache__/
 *.pyc
-data/raw_urls.csv
-data/model.pkl
 .venv/
-
+data/raw/
+data/raw_urls.csv
+models/
+extension/node_modules/
+extension/vendor/
+extension/test/parity.json
+reports/*_log.txt
+reports/*_err.txt
+extension/scratch_diff.mjs
+.pytest_cache/
+*.pkl

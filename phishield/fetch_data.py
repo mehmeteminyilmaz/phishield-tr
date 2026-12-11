@@ -1,43 +1,48 @@
-"""Download real feeds into data/raw_urls.csv (url,label,source,ts).
-Check each source's terms before redistributing. Never visit the malicious URLs in a normal browser.
-Usage: python -m phishield.fetch_data
+"""Download real feeds into data/raw/. Run: python -m phishield.fetch_data
+
+Sources (verify each provider's terms before redistributing; raw data is git-ignored):
+  - PhishTank  online-valid.csv   (phish, has submission_time + target brand)
+  - OpenPhish  community feed     (phish, fetch-time only)
+  - Phishing.Database ACTIVE links (phish, large, filtered to Turkey-related)
+  - Tranco top-1M                 (benign proxy; also the real .tr domains)
+USOM (usom.gov.tr) currently serves a bot-challenge HTML page instead of the list; it is NOT
+fetched. If USOM grants access, drop its URL list into data/raw/usom.txt (one URL per line).
 """
-import csv, io, sys, time, zipfile, datetime as dt
+import csv
+import io
+import os
+import re
+import sys
+import zipfile
 import urllib.request
 
-UA = {"User-Agent": "phishield-research/0.1"}
-OUT = "data/raw_urls.csv"
+UA = {"User-Agent": "Mozilla/5.0 phishield-research"}
+RAW = "data/raw"
 
 
-def get(url, timeout=60):
+def get(url, timeout=180):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
 
 
+def save(name, data):
+    os.makedirs(RAW, exist_ok=True)
+    with open(os.path.join(RAW, name), "wb") as f:
+        f.write(data)
+    print(f"saved {name}: {len(data)/1e6:.1f} MB")
+
+
 def main():
-    now = dt.datetime.utcnow().isoformat()
-    rows = []
-    try:  # OpenPhish community feed (no per-item timestamp -> use fetch time)
-        for l in get("https://openphish.com/feed.txt").decode().split():
-            rows.append((l, 1, "openphish", now))
-    except Exception as e: print("openphish failed", e, file=sys.stderr)
-    try:  # URLhaus recent CSV (malware distribution; has dateadded)
-        txt = get("https://urlhaus.abuse.ch/downloads/csv_recent/").decode()
-        for r in csv.reader(l for l in txt.splitlines() if not l.startswith("#")):
-            if len(r) > 3: rows.append((r[2], 1, "urlhaus", r[1]))
-    except Exception as e: print("urlhaus failed", e, file=sys.stderr)
-    try:  # USOM (Turkey national CERT) malicious URL list
-        for l in get("https://www.usom.gov.tr/url-list.txt").decode().split():
-            rows.append((l, 1, "usom", now))
-    except Exception as e: print("usom failed", e, file=sys.stderr)
-    try:  # Tranco top-1M benign proxy
-        z = zipfile.ZipFile(io.BytesIO(get("https://tranco-list.eu/top-1m.csv.zip", 120)))
-        for i, l in enumerate(z.read("top-1m.csv").decode().splitlines()):
-            if i >= 50000: break
-            rows.append((l.split(",")[1], 0, "tranco", now))
-    except Exception as e: print("tranco failed", e, file=sys.stderr)
-    with open(OUT, "w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerows([("url", "label", "source", "ts")] + rows)
-    print(len(rows), "rows ->", OUT)
+    jobs = {
+        "phishtank.csv": "https://data.phishtank.com/data/online-valid.csv",
+        "openphish.txt": "https://openphish.com/feed.txt",
+        "phishing_database.txt": "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-links-ACTIVE.txt",
+        "tranco.zip": "https://tranco-list.eu/top-1m.csv.zip",
+    }
+    for name, url in jobs.items():
+        try:
+            save(name, get(url))
+        except Exception as e:
+            print(f"FAILED {name}: {e}", file=sys.stderr)
 
 
 if __name__ == "__main__":

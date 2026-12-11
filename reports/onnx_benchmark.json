@@ -1,0 +1,18 @@
+{
+  "model_kb": 555.8,
+  "wasm_cold_init_ms": 188.33,
+  "wasm_in_browser_engine_per_url": {
+    "n": 710,
+    "mean_ms": 0.118,
+    "median_ms": 0.099,
+    "p95_ms": 0.205,
+    "p99_ms": 0.431
+  },
+  "native_ort_per_url": {
+    "n": 710,
+    "mean_ms": 0.094,
+    "median_ms": 0.089,
+    "p95_ms": 0.134,
+    "p99_ms": 0.225
+  }
+}
