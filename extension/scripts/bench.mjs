@@ -9,7 +9,11 @@ import { Featurizer } from "../src/features.js";
 
 const meta = JSON.parse(fs.readFileSync(new URL("../model/meta.json", import.meta.url), "utf8"));
 const parity = JSON.parse(fs.readFileSync(new URL("../test/parity.json", import.meta.url), "utf8"));
-const modelPath = path.resolve("model/phishield.onnx");
+const extDir = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1").replaceAll("%20", " ").replace(/%C4%B1/g, "ı")), "..");
+const nmDir = fs.existsSync(path.join(extDir, "node_modules"))
+  ? path.join(extDir, "node_modules")
+  : path.resolve(extDir, "..", "node_modules");
+const modelPath = path.join(extDir, "model", "phishield.onnx");
 const modelBytes = fs.readFileSync(modelPath);
 const fz = new Featurizer(meta);
 const urls = parity.rows.map((r) => r.url);
@@ -44,7 +48,7 @@ async function benchSession(label,ortLib, session) {
 }
 
 ortWasm.env.wasm.numThreads = 1;
-ortWasm.env.wasm.wasmPaths = pathToFileURL(path.resolve("node_modules/onnxruntime-web/dist/")).href + "/";
+ortWasm.env.wasm.wasmPaths = pathToFileURL(path.join(nmDir, "onnxruntime-web", "dist")).href + "/";
 
 const tCold0 = performance.now();
 const wasmSession = await ortWasm.InferenceSession.create(modelBytes.buffer.slice(modelBytes.byteOffset, modelBytes.byteOffset + modelBytes.byteLength), { executionProviders: ["wasm"] });
@@ -61,5 +65,5 @@ const out = {
   wasm_in_browser_engine_per_url: wasmStats,
   native_ort_per_url: nodeStats,
 };
-fs.writeFileSync(path.resolve("../reports/onnx_benchmark.json"), JSON.stringify(out, null, 2));
+fs.writeFileSync(path.resolve(extDir, "..", "reports", "onnx_benchmark.json"), JSON.stringify(out, null, 2));
 console.log(JSON.stringify(out, null, 2));

@@ -1,6 +1,6 @@
 # Demo video storyboard (60-90 s)
 
-Setup: `cd extension && npm i && npm run vendor`, load `extension/` via `chrome://extensions` (Developer mode, Load unpacked), run `python demo/serve.py`.
+Setup: `npm i && npm run vendor`, load `extension/` via `chrome://extensions` (Developer mode, Load unpacked), run `python demo/serve.py`.
 
 | Time | Scene | Narration (EN subtitle) |
 |---|---|---|

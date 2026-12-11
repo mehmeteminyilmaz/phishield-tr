@@ -12,3 +12,4 @@ reports/*_err.txt
 extension/scratch_diff.mjs
 .pytest_cache/
 *.pkl
+node_modules/

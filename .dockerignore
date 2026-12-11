@@ -9,3 +9,4 @@ extension/vendor
 extension/test/parity.json
 reports/*_log.txt
 reports/*_err.txt
+node_modules

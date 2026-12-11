@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "vendor": "node scripts/vendor.mjs",
-    "test": "node --test test/extension.test.mjs"
+    "vendor": "node extension/scripts/vendor.mjs",
+    "test": "node --test extension/test/extension.test.mjs"
   },
   "dependencies": {
     "onnxruntime-node": "*",

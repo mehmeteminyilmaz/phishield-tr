@@ -207,7 +207,6 @@ docker run --rm -v "$PWD/data:/app/data" -v "$PWD/reports:/app/reports" \
 The pre-exported ONNX model (`extension/model/phishield.onnx`) and metadata (`extension/model/meta.json`) are included in the repository so the extension can be loaded immediately after installing the ONNX Runtime Web WASM bundle:
 
 ```bash
-cd extension
 npm install
 npm run vendor          # copies ONNX Runtime Web WASM runtime into extension/vendor/
 npm test                # runs 7 parity + Layer-2 + Agent Shield tests in Node
